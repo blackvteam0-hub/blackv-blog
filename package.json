@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "decap-cms-app": "^3.10.0",
+    "gotrue-js": "^0.9.29"
+  }
+}

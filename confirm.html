@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تأكيد البريد وتعيين كلمة السر</title>
+</head>
+<body>
+  <h1>تأكيد البريد وتعيين كلمة السر</h1>
+  <input type="password" id="newPassword" placeholder="كلمة السر الجديدة" />
+  <button id="setPasswordBtn">تعيين</button>
+
+  <script type="module">
+    import GoTrue from "gotrue-js";
+
+    const auth = new GoTrue({
+      APIUrl: "https://blackv-blog.netlify.app/.netlify/identity",
+      audience: "",
+      setCookie: false,
+    });
+
+    // استخراج التوكن من رابط التأكيد
+    const urlParams = new URLSearchParams(window.location.search);
+    const token = urlParams.get("confirmation_token");
+
+    document.getElementById("setPasswordBtn").addEventListener("click", () => {
+      const newPassword = document.getElementById("newPassword").value;
+
+      auth.signup("", newPassword, { confirmation_token: token })
+        .then(response => {
+          console.log("تم تأكيد البريد وتعيين كلمة السر", response);
+          alert("تم تأكيد البريد وتعيين كلمة السر بنجاح!");
+          window.location.href = "/admin/"; // يوجه المستخدم للـ Decap CMS
+        })
+        .catch(error => {
+          console.error("خطأ:", error);
+          alert("حدث خطأ أثناء تأكيد البريد أو تعيين كلمة السر");
+        });
+    });
+  </script>
+</body>
+</html>
